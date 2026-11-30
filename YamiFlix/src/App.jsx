@@ -7,11 +7,13 @@ function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <BrowserRouter>
-      <div className='app-shell'>
-        <NavBar />
-      </div>
-    </BrowserRouter>  
+    <WatchListProvider>
+      <BrowserRouter>
+        <div className='app-shell'>
+          <NavBar />
+        </div>
+      </BrowserRouter> 
+    </WatchListProvider> 
   )
 }
 
