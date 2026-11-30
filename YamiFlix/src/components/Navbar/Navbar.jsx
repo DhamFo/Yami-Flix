@@ -16,6 +16,8 @@ const MODE = [
     {id : "netflix", label : "Netflix"},
     {id : "crunchroll", label : "Crunchroll"},
 ]
+
+//const [platForm, setPlatform]
 export default function NavBar(){
 
     return(
@@ -29,7 +31,7 @@ export default function NavBar(){
                         </Link>
                         <nav className="navbar-links" aria-label="Primary Navigation">
                             {NAV_ITEMS.map((item) =>(
-                                <NavLink key={item.path} to={item.path} className={"navbar-link"}>
+                                <NavLink key={item.path} to={item.path} className={({isActive}) => `navbar-link ${isActive ? "navbar-link-active" : ""}`}>
                                     {item.label}
                                     {/* {item.path == './my-list' && (
                                         <span className="navbar-badge">{item.label}</span>
@@ -37,6 +39,14 @@ export default function NavBar(){
                                 </NavLink>
                             ))}
                         </nav>
+                    </div>
+                    <div className="navbar-right" >
+                        <div className="mode-toggle" role="group" aria-label="Platform Filter">
+                            {MODE.map((item) => (
+                                <button id={item.id} type="button" className={`mode-toggle__btn mode-toggle__btn-${item.id}`}
+                                >{item.label}</button>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </header>
