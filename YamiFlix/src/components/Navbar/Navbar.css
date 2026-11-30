@@ -14,20 +14,39 @@
     justify-content: space-between;
     gap: 1rem;
 }
-.navbar-left{
+.navbar-left,
+.navbar-links{
     display: flex;
     align-items: center;
     gap: 1.25rem;
 }
+.navbar-links{
+    margin-left: 30px;
+    
+}
 .navbar-logo{
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 800;
     letter-spacing: 0.04rem;
     text-decoration: none;
 }
 .yami-logo{
-    color: rgb(247, 140, 18);
+    color: var(--crunchy-orange);
 }
 .flix-logo{
-    color: rgb(241, 21, 21);
+    color:var(--netflix-red);
+}
+.navbar-link{
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s;
+}
+.navbar-link:hover{
+    color: var(--text-main);
 }

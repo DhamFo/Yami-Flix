@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
-import { Link } from "react-router"
+import { Link, NavLink } from "react-router"
+import './Navbar.css'
 
 
 const NAV_ITEMS = [
@@ -7,6 +8,7 @@ const NAV_ITEMS = [
     {label : "Movies", path : "/movies"},
     {label : "Tv shows", path : "/tvshows"},
     {label : "Anime", path : "/anime"},
+    { label: "My List", path: "/my-list" }
 ]
 
 const MODE = [
@@ -25,6 +27,16 @@ export default function NavBar(){
                             <span className="yami-logo">YAMI</span>
                             <span className="flix-logo">FLIX</span>
                         </Link>
+                        <nav className="navbar-links" aria-label="Primary Navigation">
+                            {NAV_ITEMS.map((item) =>(
+                                <NavLink key={item.path} to={item.path} className={"navbar-link"}>
+                                    {item.label}
+                                    {/* {item.path == './my-list' && (
+                                        <span className="navbar-badge">{item.label}</span>
+                                    )} */}
+                                </NavLink>
+                            ))}
+                        </nav>
                     </div>
                 </div>
             </header>
