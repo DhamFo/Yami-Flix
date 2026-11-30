@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const WatchListContext = createContext(null);
 
-export function WatchListProvider({ childeren }){
+export default function WatchListProvider({ children }){
 
     const [platformMode, setPlatformMode] = useState("all");
 
@@ -32,10 +32,10 @@ export function WatchListProvider({ childeren }){
         localStorage.setItem("yamiflix_history", JSON.stringify(continueWatching))
     }, [continueWatching])
 
-    function toggleList(item){
-        setMyList((prev) => {
+    function toggleMyList(item){
+        setMyList((prev) => 
             prev.some((x) => x.id === item.id) ? prev.filter(x => x.id !== item.id) : [item, ...prev]
-        })
+        )
     }
 
     function isInMyList(id){
@@ -53,12 +53,12 @@ export function WatchListProvider({ childeren }){
                 setPlatformMode,
                 myList,
                 continueWatching,
-                toggleList,
+                toggleMyList,
                 isInMyList,
                 addToHistory,
             }}
         >
-            {childeren}
+            {children}
         </WatchListContext.Provider>
     )
 }

@@ -53,6 +53,15 @@
     color: var(--text-main);
 }
 
+.navbar-badge{
+    background:var(--netflix-red) ;
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.1rem, 0.45rem;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
 .mode-toggle{
     display: flex;
     background: #161620;
@@ -79,4 +88,21 @@
 }
 .mode-toggle__btn-crunchroll.is-Active{
     background: var(--crunchy-orange);
+}
+.navbar-search{
+    display: flex;
+    padding: 0.35rem 0.75rem;
+    gap: 0.45rem;
+    align-items: center;
+    background: #161620;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+.navbar-search input{
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    width: 200px;
 }

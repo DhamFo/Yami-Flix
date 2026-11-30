@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import './App.css'
 import NavBar from './components/Navbar/Navbar'
+import WatchListProvider from "./context/WatchList"
 import { BrowserRouter } from 'react-router'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  
   return (
     <WatchListProvider>
       <BrowserRouter>
