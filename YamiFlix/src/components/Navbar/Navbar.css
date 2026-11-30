@@ -1,0 +1,33 @@
+.navbar{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(top bottom, rgba(11, 11, 15, 0.92), transparent);
+}
+
+.navbar-container{
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.navbar-left{
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.navbar-logo{
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.04rem;
+    text-decoration: none;
+}
+.yami-logo{
+    color: rgb(247, 140, 18);
+}
+.flix-logo{
+    color: rgb(241, 21, 21);
+}
