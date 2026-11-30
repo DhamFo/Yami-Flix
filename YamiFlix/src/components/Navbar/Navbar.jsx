@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Link, NavLink } from "react-router"
+import { Link, useNavigate, NavLink, useLocation } from "react-router"
 import { Search } from "lucide-react"
 import './Navbar.css'
 import { useWatchList } from "../../context/WatchList"
@@ -22,7 +22,19 @@ const MODE = [
 
 export default function NavBar(){
     const {platForm, setPlatform, myList} = useWatchList();
+    const {searchQuery, setSearchQuery} = useState("");
 
+    const navigate = useNavigate();
+    const location = useLocation();
+    function handelSearchChange(e){
+        const value = e.target.value;
+        setSearchQuery(value);
+        if(value.trim()){
+            navigate(`/search?q=${encodeURIComponent(value)}`)
+        }else if(location.pathname === "/search"){
+            navigate("/")
+        }
+    }
     return(
         <>
             <header className="navbar">
@@ -55,7 +67,7 @@ export default function NavBar(){
                     </div>
                     <div className="navbar-search">
                         <Search size={16} className="navbar-search-icon" />
-                        <input type="search" placeholder="Movies, Animes, etc..."/>
+                        <input type="search" value={searchQuery} onChange={handelSearchChange} aria-label="Search movies and anime" placeholder="Movies, Animes, etc..."/>
                     </div>
                 </div>
             </header>
