@@ -1,0 +1,122 @@
+.hero-banner{
+    position: relative;
+    min-height: 68vh;
+    background-size: cover;
+    background-position: center top;
+    background-color: #14141c;
+    display: flex;
+    align-items:  flex-end;  
+    margin-top: -64px;
+}
+.hero-banner-skeleten{
+    animation: pluse 1.5s infinite ease-in-out;
+}
+
+.hero-banner-overlay{
+    width: 100%;
+    padding: 8rem 1.7rem 3.75rem;
+    background: linear-gradient(to top, var(--bg-primary), rgba(11, 11, 15, 0.72) 55%, rgba(11, 11, 15, 0.25) 100%), 
+                linear-gradient(to right, rgba(11, 11, 15, 0.9) 25%, transparent 70%);
+}
+
+.hero-banner-content{
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.hero-banner-meta{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.badge-source {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.badge-source-netflix {
+    background-color: var(--netflix-red);
+}
+
+.badge-source-crunchyroll {
+    background-color: var(--crunchy-orange);
+}
+
+.hero-banner-rating {
+    color: var(--rating-gold);
+}
+
+.hero-banner-year {
+    color: var(--text-muted);
+}
+
+.hero-banner-title{
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 680px;
+    margin: 0 0 0.85rem;
+}
+
+.hero-banner-synopsis{
+    color: #d1d5db;
+    font-size: 0.98rem;
+    font-weight: 400;
+    max-width: 560px;
+    line-height: 1.55;
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 1.4rem;
+}
+
+.hero-banner-action{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn :hover{
+    transform: translateY(-1px);
+}
+
+.btn-play{
+    background-color: rgb(255, 255, 255);
+    color: #0b0b0f;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+@keyframes pluse{
+    0%, 100% {opacity: 0.6;}
+    50% {opacity: 0.9;}
+}

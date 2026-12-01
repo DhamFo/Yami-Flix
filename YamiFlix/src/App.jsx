@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 import NavBar from './components/Navbar/Navbar'
 import WatchListProvider, { useWatchList } from "./context/WatchList"
 import './App.css'
+import Home from './pages/Home'
 
 function AppContext(){
 
@@ -18,6 +19,7 @@ function AppContext(){
       <NavBar />
       <main className='app-main'>
         <Routes>
+          <Route path='/' element={<Home onPlay={handlePlayTrailer}/>} />
         </Routes>
       </main>
     </div>

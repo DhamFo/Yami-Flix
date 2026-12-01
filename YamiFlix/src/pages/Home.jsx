@@ -106,7 +106,7 @@ const DUMMY_ITEMS = [
   },
 ];
 
-export default function Home(){
+export default function Home({onPlay}){
     const {platformMode, continueWatching} = useWatchList()
 
     const netflixItem = DUMMY_ITEMS.filter(item => item.source === "netflix")
@@ -117,7 +117,7 @@ export default function Home(){
 
     return(
         <div>
-            <HeroBanner></HeroBanner>
+            <HeroBanner item={DUMMY_HERO} onPLay={onPlay}></HeroBanner>
             <MediaRow></MediaRow>
         </div>
     )

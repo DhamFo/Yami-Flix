@@ -1,22 +1,24 @@
-import { Info, Link, Play } from "lucide-react";
+import { Link } from "react-router"
+import { Info, Play, Plus } from "lucide-react";
 import { useWatchList } from "../../context/WatchList";
+import "./HeroBanner.css"
 
 export default function HeroBanner({item, onPLay}){
 
     const {toggleMyList, isInMyList} = useWatchList()
     if(!item){
-        return <section className="hero-banner hero-banner--skeleton" />
+        return <section className="hero-banner hero-banner-skeleton" />
     }
 
     const saved = isInMyList(item)
     const detailsPath = `/details/${item.source}/${item.mediaType}/${item.mediaType}`
 
     return(
-        <section className="hero-banner" style={{backgroundImage : item.banner} ? `url(${item.banner})` : "none"}>
+        <section className="hero-banner" style={{backgroundImage : item.banner ? `url(${item.banner})` : "none"}}>
             <div className="hero-banner-overlay">
                 <div className="hero-banner-content">
                     <div className="hero-banner-meta">
-                        <span className={`badge-source badge-source--${item.source}`}>
+                        <span className={`badge-source badge-source-${item.source}`}>
                             {item.source === "netflix" ? "Netflix" : "Crunchyroll"}
                         </span>
                         <span className="hero-banner-rating">{item.rating}</span>
