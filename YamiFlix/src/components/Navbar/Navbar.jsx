@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 const MODE = [
     {id : "all", label : "All"},
     {id : "netflix", label : "Netflix"},
-    {id : "crunchroll", label : "Crunchroll"},
+    {id : "crunchyroll", label : "crunchyroll"},
 ]
 
 
