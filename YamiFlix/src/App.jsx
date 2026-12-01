@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
 
 import NavBar from './components/Navbar/Navbar'
-import {WatchListProvider,  useWatchList } from "./context/WatchList"
+import WatchListProvider, { useWatchList } from "./context/WatchList"
 import './App.css'
 
 function AppContext(){

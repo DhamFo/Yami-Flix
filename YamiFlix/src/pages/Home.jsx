@@ -1,5 +1,6 @@
 import HeroBanner from "../components/HeroBanner/HeroBanner"
 import MediaRow from "../components/MediaRow/MedaiRow"
+import { useWatchList } from "../context/WatchList";
 import "./Home.css"
 
 const DUMMY_HERO = {
@@ -105,3 +106,20 @@ const DUMMY_ITEMS = [
   },
 ];
 
+export default function Home(){
+    const {platformMode, continueWatching} = useWatchList()
+
+    const netflixItem = DUMMY_ITEMS.filter(item => item.source === "netflix")
+    const crunchyrollItem = DUMMY_ITEMS.filter(item => item.source === "crunchyroll")
+
+    const showNetflix = platformMode === "all" || platformMode === "netflix"
+    const showcrunchyroll = platformMode === "all" || platformMode === "crunchyroll"
+
+    return(
+        <div>
+            <HeroBanner></HeroBanner>
+            <MediaRow></MediaRow>
+        </div>
+    )
+
+}
