@@ -1,6 +1,8 @@
 import { useRef } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import MediaCard from "../MediaCard/Mediacard"
+import "../../index.css"
+import "./MediaRow.css"
 
 export default function MediaRow({title, items = [], loading = false, onPlay}){
 
