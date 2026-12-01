@@ -8,6 +8,17 @@ export default function MediaCard({item, onPlay}){
     const saved = isInMyList(item.id)
     const details = `/details/${item.source}/${item.mediaType}/${item.rawId}`
 
+    function handleBookmark(e){
+        e.preventDefault()
+        e.stopPropagation()
+        toggleMyList(item)
+    }
+
+    function handleQuickPlay(e){
+        e.preventDefault()
+        e.stopPropagation() 
+        if (onPlay) onPlay(item)
+    }
     return(
         <Link to={details} className="meadia-card">
             <div className="media-card-poster-wrap">
@@ -19,6 +30,7 @@ export default function MediaCard({item, onPlay}){
                     (<button 
                         type="button"
                         className="media-card-icon-btn media-card-icon-btn-play"
+                        onClick={handleQuickPlay}
                         aria-label={`Play ${item.title} trailer`}
                     >
                         <Play size={16} fill="curretColor" />
@@ -26,6 +38,7 @@ export default function MediaCard({item, onPlay}){
                     <button
                         type="button"
                         className="media-card-icon-btn"
+                        onClick={handleBookmark}
                         aria-label={saved ? "Remove From My List" : "Save to My List"}
                     >{saved ? <Check size={16} /> : <Plus size={16}/>}
                     </button>
