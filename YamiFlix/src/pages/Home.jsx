@@ -109,16 +109,38 @@ const DUMMY_ITEMS = [
 export default function Home({onPlay}){
     const {platformMode, continueWatching} = useWatchList()
 
-    const netflixItem = DUMMY_ITEMS.filter(item => item.source === "netflix")
-    const crunchyrollItem = DUMMY_ITEMS.filter(item => item.source === "crunchyroll")
+    const netflixItems = DUMMY_ITEMS.filter(item => item.source === "netflix")
+    const crunchyrollItems = DUMMY_ITEMS.filter(item => item.source === "crunchyroll")
 
     const showNetflix = platformMode === "all" || platformMode === "netflix"
-    const showcrunchyroll = platformMode === "all" || platformMode === "crunchyroll"
+    const showCrunchyroll = platformMode === "all" || platformMode === "crunchyroll"
 
     return(
-        <div>
+        <div className="home-page">
             <HeroBanner item={DUMMY_HERO} onPLay={onPlay}></HeroBanner>
-            <MediaRow></MediaRow>
+            <div className="home-page-row">
+                {continueWatching.lenght > 0 && (
+                    <MediaRow title="Continue Watching" item={continueWatching} onPlay={onPlay}/>
+                )}
+
+                <MediaRow title = "All Platforms" item={DUMMY_ITEMS} onPlay={onPlay} />
+                {showNetflix && (
+                <MediaRow
+                    title="Trending Movies & Series"
+                    items={netflixItems}
+                    onPlay={onPlay}
+                />
+                )}
+
+                {showCrunchyroll && (
+                <MediaRow
+                    title="Top Airing Anime"
+                    items={crunchyrollItems}
+                    onPlay={onPlay}
+                />
+                )}
+            </div>
+            
         </div>
     )
 
