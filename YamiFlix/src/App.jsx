@@ -1,20 +1,36 @@
 import { useState } from 'react'
-import './App.css'
-import NavBar from './components/Navbar/Navbar'
-import WatchListProvider from "./context/WatchList"
-import { BrowserRouter } from 'react-router'
+import { BrowserRouter, Routes, Route } from 'react-router'
 
-function App() {
+import NavBar from './components/Navbar/Navbar'
+import {WatchListProvider,  useWatchList } from "./context/WatchList"
+import './App.css'
+
+function AppContext(){
+
+  const {addToHistory} = useWatchList();
+
+  function handlePlayTrailer(item){
+    addToHistory(item)
+  }
+
+  return(
+    <div className='app-shell'>
+      <NavBar />
+      <main className='app-main'>
+        <Routes>
+        </Routes>
+      </main>
+    </div>
+  )
+}
+export default function App() {
   
   return (
     <WatchListProvider>
       <BrowserRouter>
-        <div className='app-shell'>
-          <NavBar />
-        </div>
+        <AppContext />
       </BrowserRouter> 
     </WatchListProvider> 
   )
 }
 
-export default App
