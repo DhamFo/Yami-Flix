@@ -16,3 +16,21 @@ export function normalizeTmdbItem(item){
         trailerYoutubeId: null,
     }
 }
+
+export function normalizJikanAnime(item){
+    
+    return{
+        id : `{anime-${item.mal_id}`,
+        rawId : item.mal_id,
+        mediaType : "anime",
+        source : "crunchyroll",
+        title : item.title_english || item.title || "Untitled",
+        poster : item.images ?.jpg ?.large_image_url || "/fallback-poster.png", 
+        banner : item.trailer?.images?.maximum_image_url || item.images?.jpg?.large_image_url || "",
+        rating : item.score ? `${item.score} ★` : "N/A",
+        year : item.year || item.aired?.prop?.from?.year || "Unknown",
+        synopsis: item.synopsis || "No description available.",
+        genres: item.genres?.map((g) => g.name) || [],
+        trailerYoutubeId: null,
+    }
+}
