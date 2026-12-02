@@ -17,7 +17,7 @@ export function normalizeTmdbItem(item){
     }
 }
 
-export function normalizJikanAnime(item){
+export function normalizeJikanAnime(item){
     
     return{
         id : `{anime-${item.mal_id}`,
