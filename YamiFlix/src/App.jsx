@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router'
-
-import NavBar from './components/Navbar/Navbar'
 import WatchListProvider, { useWatchList } from "./context/WatchList"
-import './App.css'
 import Home from './pages/Home'
+import NavBar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
+import Videomodal from './components/VideoModel/VideoModal'
+import './App.css'
 
 function AppContext(){
-
+  const [activeTrailer, setActiveTrailer] = useState(null)
   const {addToHistory} = useWatchList();
 
   function handlePlayTrailer(item){
     addToHistory(item)
+    setActiveTrailer(item)
   }
 
   return(
@@ -23,6 +24,7 @@ function AppContext(){
           <Route path='/' element={<Home onPlay={handlePlayTrailer}/>} />
         </Routes>
       </main>
+      <Videomodal item={activeTrailer} onClose={() => setActiveTrailer(null)}/>
       <Footer />
     </div>
   )

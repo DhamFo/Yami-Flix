@@ -13,7 +13,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer-attribution">
-                    <img src="../public/Tmdb.new.ligi.svg" alt="TMDB Logo" className="footer-tmdb-logo"/>
+                    <img src="../../Tmdb.new.logo.svg" alt="TMDB Logo" className="footer-tmdb-logo"/>
                     <p>
                         This product uses the TMDB API and Jikan API, but is not endorsed or
                         certified by TMDB or MyAnimeList.
