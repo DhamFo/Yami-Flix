@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useWatchList } from "../../context/WatchList";
 import { Check, Play, Plus } from "lucide-react";
-import "./MediaCard.css"
+import "./Mediacard.css"
 import "../../index.css"
 
 export default function MediaCard({item, onPlay}){
@@ -22,7 +22,7 @@ export default function MediaCard({item, onPlay}){
         if (onPlay) onPlay(item)
     }
     return(
-        <Link to={details} className="meadia-card">
+        <Link to={details} className="media-card">
             <div className="media-card-poster-wrap">
                 <img src={item.poster} alt={item.title} loading="lazy"/>
                 <span className={`media-card-badge badge-source badge-source-${item.source}`}> {item.source === "netflix" ? "N" : "CR"}</span>
@@ -36,7 +36,7 @@ export default function MediaCard({item, onPlay}){
                         onClick={handleQuickPlay}
                         aria-label={`Play ${item.title} trailer`}
                     >
-                        <Play size={16} fill="curretColor" />
+                        <Play size={16} fill="currentColor" />
                     </button>)}
                     <button
                         type="button"

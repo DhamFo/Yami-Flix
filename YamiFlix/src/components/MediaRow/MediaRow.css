@@ -46,7 +46,7 @@
     scrollbar-width: none;
 }
 
-.media-row__list::-webkit-scrollbar {
+.media-row-list::-webkit-scrollbar {
   display: none;
 }
 .media-row-skeleten{
