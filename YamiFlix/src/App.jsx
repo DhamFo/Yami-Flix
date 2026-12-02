@@ -5,6 +5,7 @@ import NavBar from './components/Navbar/Navbar'
 import WatchListProvider, { useWatchList } from "./context/WatchList"
 import './App.css'
 import Home from './pages/Home'
+import Footer from './components/Footer/Footer'
 
 function AppContext(){
 
@@ -22,6 +23,7 @@ function AppContext(){
           <Route path='/' element={<Home onPlay={handlePlayTrailer}/>} />
         </Routes>
       </main>
+      <Footer />
     </div>
   )
 }
