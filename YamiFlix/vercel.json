@@ -1,0 +1,12 @@
+{
+    "rewrites":[
+        {
+            "source" : "/tmdb-api/:path*",
+            "destination" : "https://api.themoviedb.org/3/:path*"
+        },
+        {
+            "source" : "/tmdb-img/:path*",
+            "destination" : "https://image.themoviedb.org/t/p/:path*"
+        }
+    ]
+}
