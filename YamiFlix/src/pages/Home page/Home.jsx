@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import {getTrendingAll , getPopularMovies} from "../api/tmdbClient"
-import { getTopAnime, getSeasonalAnime } from "../api/aniListClient";
-import HeroBanner from "../components/HeroBanner/HeroBanner"
-import MediaRow from "../components/MediaRow/MedaiRow"
-import { useWatchList } from "../context/WatchList";
+import {getTrendingAll , getPopularMovies} from "../../api/tmdbClient"
+import { getTopAnime, getSeasonalAnime } from "../../api/aniListClient";
+import HeroBanner from "../../components/HeroBanner/HeroBanner"
+import MediaRow from "../../components/MediaRow/MedaiRow"
+import { useWatchList } from "../../context/WatchList";
 import "./Home.css"
 
 
