@@ -41,7 +41,7 @@ export default function Home({onPlay}){
         active : false
       }
     }, [])
-    
+
     const showNetflix = platformMode === "all" || platformMode === "netflix"
     const showCrunchyroll = platformMode === "all" || platformMode === "crunchyroll"
 
@@ -68,14 +68,14 @@ export default function Home({onPlay}){
               />
               )}
 
-              {showCrunchyroll && (
+              {/* {showCrunchyroll && (
               <MediaRow
                   title="Top Airing Anime"
                   items={trending}
                   loading={loading}
                   onPlay={onPlay}
               />
-              )}
+              )} */}
               {showNetflix && (
               <MediaRow
                 title="Popular Blockbusters"
@@ -85,14 +85,14 @@ export default function Home({onPlay}){
               />
             )}
 
-            {showCrunchyroll && (
+            {/* {showCrunchyroll && (
               <MediaRow
                 title="Simulcast & Seasonal Anime"
                 items={seasonalAnime}
                 loading={loading}
                 onPlay={onPlay}
               />
-            )}
+            )} */}
           </div>
       </div>
     )

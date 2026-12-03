@@ -1,20 +1,25 @@
 import { normalizeTmdbItem } from "./mediaAdapter";
 
-const TMDB_BASE_URL = "/tmdb-api"
-const READ_TOKEN = import.meta.env.VITE_TMBD_READ_TOKEN
+const TMDB_BASE_URL = import.meta.env.DEV
+  ? "https://api.themoviedb.org/3"
+  : "/tmdb-api";
 
-async function fetchTmdb(endpoint){
-    const response = await fetch(`${TMDB_BASE_URL}${endpoint}`,{
-        headers:{
-            accept: "application/json",
-            Authorization: `Bear ${READ_TOKEN}`,
-        },
-    })
+const READ_TOKEN = (import.meta.env.VITE_TMDB_READ_TOKEN || "")
+  .trim()
+  .replace(/^["']|["']$/g, "");
 
-    if(!response.ok){
-        throw new Error(`TMDB Error: ${response.status}`)
-    }
-    return response.json()
+async function fetchTmdb(endpoint) {
+  const response = await fetch(`${TMDB_BASE_URL}${endpoint}`, {
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${READ_TOKEN}`,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`TMDB Error: ${response.status}`);
+  }
+  return response.json();
 }
 
 export async function getTrendingAll() {
