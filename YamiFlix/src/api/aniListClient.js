@@ -1,95 +1,105 @@
 import { normalizeAniListAnime } from "./mediaAdapter";
 
-const ANILIST_URL = "https://graphql.anilist.co"
+const ANILIST_URL = "https://graphql.anilist.co";
 
 const MEDIA_FIELDS = `
+  id
+  title {
+    romaji
+    english
+  }
+  coverImage {
+    extraLarge
+    large
+  }
+  bannerImage
+  averageScore
+  seasonYear
+  startDate {
+    year
+  }
+  description(asHtml: false)
+  genres
+  trailer {
     id
-    title { romaji english }
-    coverImage { extraLarge Large}
-    bannerImage
-    averageScore
-    seasonYear
-    startData { year }
-    description(asHtml: false)
-    genres
-    trailer {id site}
-`
+    site
+  }
+`;
+
 async function queryAniList(query, variables = {}) {
-    const cachKey = `yamiflix_anilist_${JSON.stringify({query, variables})}`
-    const cached = sessionStorage.getItem(cachKey)
+  const cacheKey = `yamiflix_anilist_${JSON.stringify({ query, variables })}`;
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached) return JSON.parse(cached);
 
-    if(cached){
-        return JSON.parse(cachKey)
-    }
+  const response = await fetch(ANILIST_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
 
-    const response = await fetch(ANILIST_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-        },
-        body: JSON.stringify({query, variables})
-    })
+  const json = await response.json();
 
-    if(!response.ok){
-        throw new Error(`AniList Error: ${response.status}`)
-    }
+  if (!response.ok || json.errors) {
+    console.error("AniList GraphQL Error:", json.errors || response.status);
+    throw new Error(`AniList Error: ${response.status}`);
+  }
 
-    const json = await response.json()
-    sessionStorage.setItem(cachKey, JSON.stringify(json.data))
-    return json.data
-} 
-
-export async function getTopAime() {
-
-    const query =`
-        query{
-            Page(page : 1, perPage : 16){
-                media(Type: ANIME, status: RELEASING, sort: POPULARITY_DESC, isAdult: false) {
-                    ${MEDIA_FIELDS}
-                }
-            }
-        }
-    ` 
-    const data = await queryAniList(query)
-    return (data.Page?.media || []).map(normalizeAniListAnime)
+  sessionStorage.setItem(cacheKey, JSON.stringify(json.data));
+  return json.data;
 }
 
-export async function getSeasonalAime() {
-    const query = `
-        query {
-            Page(page: 1, perPage: 16) {
-                media(type: ANIME, sort: TRENDING_DESC, isAdult: false) {
-                ${MEDIA_FIELDS}
-                }
-            }
+export async function getTopAnime() {
+  const query = `
+    query {
+      Page(page: 1, perPage: 16) {
+        media(type: ANIME, status: RELEASING, sort: POPULARITY_DESC, isAdult: false) {
+          ${MEDIA_FIELDS}
         }
-    `;
+      }
+    }
+  `;
   const data = await queryAniList(query);
   return (data.Page?.media || []).map(normalizeAniListAnime);
 }
 
-export async function getPopularAimeAllTime() {
-    const query = `
-        query {
-            Page(page: 1, perPage: 16) {
-                media(type: ANIME, sort: SCORE_DESC, isAdult: false) {
-                ${MEDIA_FIELDS}
-                }
-            }
+export async function getSeasonalAnime() {
+  const query = `
+    query {
+      Page(page: 1, perPage: 16) {
+        media(type: ANIME, sort: TRENDING_DESC, isAdult: false) {
+          ${MEDIA_FIELDS}
         }
+      }
+    }
+  `;
+  const data = await queryAniList(query);
+  return (data.Page?.media || []).map(normalizeAniListAnime);
+}
+
+export async function getPopularAnimeAllTime() {
+  const query = `
+    query {
+      Page(page: 1, perPage: 16) {
+        media(type: ANIME, sort: SCORE_DESC, isAdult: false) {
+          ${MEDIA_FIELDS}
+        }
+      }
+    }
   `;
   const data = await queryAniList(query);
   return (data.Page?.media || []).map(normalizeAniListAnime);
 }
 
 export async function getAnimeById(id) {
-    const query = `
-        query ($id: Int) {
-            Media(id: $id, type: ANIME) {
-                ${MEDIA_FIELDS}
-            }
-        }
+  const query = `
+    query ($id: Int) {
+      Media(id: $id, type: ANIME) {
+        ${MEDIA_FIELDS}
+      }
+    }
   `;
   const data = await queryAniList(query, { id: Number(id) });
   return normalizeAniListAnime(data.Media);

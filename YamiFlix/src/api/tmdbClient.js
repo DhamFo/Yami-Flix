@@ -45,7 +45,7 @@ export async function getTmdbDetails(mediaType, rawId) {
 export async function getTmdbTrailerKey(mediaType, rawId) {
     const data = await fetchTmdb(`/${mediaType}/${rawId}/videos?language=en-US`)
     const videos = data.results || []
-    const trailer = videos.find( v => v.site === "Youtube" && v.site === "Trailer") || videos.find( v => v.site === "Youtube")
+    const trailer = videos.find( v => v.site === "YouTube" && v.type === "Trailer") || videos.find( v => v.site === "YouTube")
 
     return trailer ? trailer.key : null
 }

@@ -1,9 +1,9 @@
 import { Link } from "react-router"
-import { Info, Play, Plus } from "lucide-react";
+import { Check, Info, Play, Plus } from "lucide-react";
 import { useWatchList } from "../../context/WatchList";
 import "./HeroBanner.css"
 
-export default function HeroBanner({item, onPLay}){
+export default function HeroBanner({item, onPlay}){
 
     const {toggleMyList, isInMyList} = useWatchList()
     if(!item){
@@ -11,7 +11,7 @@ export default function HeroBanner({item, onPLay}){
     }
 
     const saved = isInMyList(item)
-    const detailsPath = `/details/${item.source}/${item.mediaType}/${item.mediaType}`
+    const detailsPath = `/details/${item.source}/${item.mediaType}/${item.rawId}`
 
     return(
         <section className="hero-banner" style={{backgroundImage : item.banner ? `url(${item.banner})` : "none"}}>
@@ -27,7 +27,7 @@ export default function HeroBanner({item, onPLay}){
                     <h1 className="hero-banner-title">{item.title}</h1>
                     <p className="hero-banner-synopsis">{item.synopsis}</p>
                     <div className="hero-banner-action">
-                        <button type="button" className="btn btn-play" onClick={() => onPLay(item)}>
+                        <button type="button" className="btn btn-play" onClick={() => onPlay(item)}>
                             <Play size={18} fill="currentColor"/>
                             Play Trailer
                         </button>
