@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import {X} from "lucide-react"
-import "./Videomodal.css"
 import { getTmdbTrailerKey } from "../../api/tmdbClient";
+import "./VideoModal.css"
 
 export default function Videomodal ({ item , onClose }){
     const [youtubeId, setYoutubeId] = useState(null)
