@@ -26,20 +26,24 @@ export function normalizeTmdbItem(item) {
   };
 }
 
-export function normalizeJikanAnime(item){
-    
-    return{
-        id : `{anime-${item.mal_id}`,
-        rawId : item.mal_id,
-        mediaType : "anime",
-        source : "crunchyroll",
-        title : item.title_english || item.title || "Untitled",
-        poster : item.images ?.jpg ?.large_image_url || "/fallback-poster.png", 
-        banner : item.trailer?.images?.maximum_image_url || item.images?.jpg?.large_image_url || "",
-        rating : item.score ? `${item.score} ★` : "N/A",
-        year : item.year || item.aired?.prop?.from?.year || "Unknown",
-        synopsis: item.synopsis || "No description available.",
-        genres: item.genres?.map((g) => g.name) || [],
-        trailerYoutubeId: null,
-    }
+export function normalizeAniListAnime(item) {
+  return {
+    id: `anime-${item.id}`,
+    rawId: item.id,
+    mediaType: "anime",
+    source: "crunchyroll",
+    title: item.title?.english || item.title?.romaji || "Untitled",
+    poster:
+      item.coverImage?.extraLarge ||
+      item.coverImage?.large ||
+      "/fallback-poster.svg",
+    banner: item.bannerImage || item.coverImage?.extraLarge || "",
+    rating: item.averageScore ? `${(item.averageScore / 10).toFixed(1)} ★` : "N/A",
+    year: item.seasonYear || item.startDate?.year || "Unknown",
+    synopsis: item.description
+      ? item.description.replace(/<[^>]*>/g, "")
+      : "No description available.",
+    genres: item.genres || [],
+    trailerYoutubeId: item.trailer?.site === "youtube" ? item.trailer.id : null,
+  };
 }
