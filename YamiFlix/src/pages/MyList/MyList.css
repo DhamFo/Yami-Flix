@@ -1,0 +1,68 @@
+.mylist-page {
+  min-height: 100vh;
+  padding: 6.5rem 4% 4rem;
+  background-color: #0b0b0f;
+  color: #f3f4f6;
+}
+    
+.mylist-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.mylist-page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+}
+
+.mylist-page-subtitle {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.mylist-page-filters {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.mylist-page-filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #14141c;
+  color: #d1d5db;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mylist-page-filter-btn--active {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+.mylist-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 1.5rem;
+}
+
+.mylist-page-empty {
+  text-align: center;
+  padding: 4.5rem 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: #9ca3af;
+  font-size: 1rem;
+}
