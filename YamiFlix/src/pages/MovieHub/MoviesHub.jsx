@@ -21,7 +21,7 @@ export default function MoviesHub({type = "media", onPlay}){
             if(active) setItems(Array.isArray(data)? data : [])
         })
         .catch((error) => {
-            console.error("MovieHub fetch error", error)
+            //console.error("MovieHub fetch error", error)
             if(active) setItems([])
         })
         .finally(() => {
@@ -45,7 +45,7 @@ export default function MoviesHub({type = "media", onPlay}){
             </div>
 
             <div className="movies-hub-grid">
-                {loading ? Array.from({length : 12}).map((_, idx) => (
+                {loading ? Array.from({length : 20}).map((_, idx) => (
                     <div key={idx} className="movies-hub-skeleten" />
                 )) : items.map((item) => (
                     <MediaCard key={item.id} item={item} onPlay={onPlay}/>

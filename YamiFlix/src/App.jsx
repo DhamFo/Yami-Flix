@@ -6,7 +6,9 @@ import NavBar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import Videomodal from './components/VideoModel/VideoModal'
 import MoviesHub from './pages/MovieHub/MoviesHub'
+import AnimeHub from './pages/AnimeHub/AnimeHub'
 import './App.css'
+
 
 function AppContext(){
   const [activeTrailer, setActiveTrailer] = useState(null)
@@ -25,6 +27,7 @@ function AppContext(){
           <Route path='/' element={<Home onPlay={handlePlayTrailer}/>} />
           <Route path='/movies' element={<MoviesHub type="movie" onPlay={handlePlayTrailer}/>} />
           <Route path='/tvshows' element={<MoviesHub type="tv" onPlay={handlePlayTrailer}/>} />
+          <Route path='/anime' element={<AnimeHub onPlay={handlePlayTrailer}/>} />
         </Routes>
       </main>
       <Videomodal item={activeTrailer} onClose={() => setActiveTrailer(null)}/>
