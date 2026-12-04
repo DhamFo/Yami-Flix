@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPopularMovies, getTopSeries } from "../../api/tmdbClient";
 import MediaCard from "../../components/MediaCard/Mediacard";
+import "./MoviesHub.css"
 
 export default function MoviesHub({type = "media", onPlay}){
 

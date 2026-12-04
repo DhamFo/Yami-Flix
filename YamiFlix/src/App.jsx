@@ -5,8 +5,8 @@ import Home from './pages/Home page/Home'
 import NavBar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import Videomodal from './components/VideoModel/VideoModal'
-import './App.css'
 import MoviesHub from './pages/MovieHub/MoviesHub'
+import './App.css'
 
 function AppContext(){
   const [activeTrailer, setActiveTrailer] = useState(null)
