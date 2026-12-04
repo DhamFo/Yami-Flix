@@ -46,7 +46,7 @@ export default function MoviesHub({type = "media", onPlay}){
 
             <div className="movies-hub-grid">
                 {loading ? Array.from({length : 20}).map((_, idx) => (
-                    <div key={idx} className="movies-hub-skeleten" />
+                    <div key={idx} className="movies-hub-skeleton" />
                 )) : items.map((item) => (
                     <MediaCard key={item.id} item={item} onPlay={onPlay}/>
                 ))}

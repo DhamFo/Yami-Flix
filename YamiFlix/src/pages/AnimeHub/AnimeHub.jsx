@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import MediaCard from "../../components/MediaCard/Mediacard";
 import { getPopularAnimeAllTime } from "../../api/aniListClient";
+import "./AnimeHub.css"
 
 export default function AnimeHub({onPlay}){
 
