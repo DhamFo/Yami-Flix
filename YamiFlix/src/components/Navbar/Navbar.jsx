@@ -81,10 +81,19 @@ export default function NavBar(){
                             ))}
                         </div>
                     </div>
+                    {location.pathname !== "/search" && (
                     <div className="navbar-search">
                         <Search size={16} className="navbar-search-icon" />
-                        <input type="search" className="navbar-search-input"value={searchQuery} onChange={handelSearchChange} aria-label="Search movies and anime" placeholder="Movies, Animes, etc..."/>
+                        <input
+                        type="text"
+                        className="navbar-search-input"
+                        placeholder="Movies, Animes, etc..."
+                        value={searchQuery}
+                        onChange={handelSearchChange}
+                        aria-label="Search titles"
+                        />
                     </div>
+)}
                 </div>
             </header>
         </>
