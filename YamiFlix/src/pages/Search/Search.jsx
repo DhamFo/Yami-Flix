@@ -1,130 +1,141 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import {useDebounce} from "../../hooks/useDebounce"
+import { Search as SearchIcon } from "lucide-react";
+import { useDebounce } from "../../hooks/useDebounce";
 import { searchTmdb } from "../../api/tmdbClient";
 import { searchAnime } from "../../api/aniListClient";
+import MediaCard from "../../components/MediaCard/Mediacard";
+import "./Search.css";
 
-export default function Search({onPlay}){
+export default function Search({ onPlay }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+  const [query, setQuery] = useState(initialQuery);
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [tmdbRes, setTmdbRes] = useState([]);
+  const [animeRes, setAnimeRes] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-    const [searchParams, setSearchParams] = useSearchParams()
-    const initialQuery = searchParams.get("q") || ""
-    const [query, setQuery] = useState(initialQuery)
-    const [activeFilter, setActiveFilter] = useState("all")
-    const [tmdbRes, setTmdbRes] = useState([])
-    const [animeRes, setAnimeRes] = useState([])
-    const [loading, setLoading] = useState(false)
-    const debounceQuery = useDebounce(query, 400)
+  const debounceQuery = useDebounce(query, 400);
 
-    useEffect(() => {
-        const paramQ = searchParams.get("q") || ""
-        if(paramQ !== query){
-            setQuery(paramQ)
-        }
-    },[searchParams])   
+  useEffect(() => {
+    const paramQ = searchParams.get("q") || "";
+    if (paramQ !== query) {
+      setQuery(paramQ);
+    }
+  }, [searchParams]);
 
-    useEffect(() => {
-        const trimmed = debounceQuery.trim()
+  useEffect(() => {
+    const trimmed = (debounceQuery || "").trim();
 
-        if(!trimmed){
-            setTmdbRes([])
-            setAnimeRes([])
-            setLoading(false)
-            return
-        }
+    if (!trimmed) {
+      setTmdbRes([]);
+      setAnimeRes([]);
+      setLoading(false);
+      return;
+    }
 
-        let active = true
-        setLoading(true)
+    let active = true;
+    setLoading(true);
 
-        Promise.allSettled([searchTmdb(trimmed), searchAnime(trimmed)]).then(
-            ([tmdbRes, animeRes]) => {
-                if (!active) return;
-                setTmdbRes(
-                tmdbRes.status === "fulfilled" && Array.isArray(tmdbRes.value)
-                    ? tmdbRes.value
-                    : []
-                );
+    Promise.allSettled([searchTmdb(trimmed), searchAnime(trimmed)]).then(
+      ([tmdbResult, animeResult]) => {
+        if (!active) return;
 
-                setLoading(false)
-            }
-        )
-        return() =>{
-            active: false
-        }
-    }, [debounceQuery])
+        setTmdbRes(
+          tmdbResult.status === "fulfilled" && Array.isArray(tmdbResult.value)
+            ? tmdbResult.value
+            : []
+        );
 
-    const handleInputChange = (e) => {
-        const nextValue = e.target.value;
-        setQuery(nextValue);
-        if (nextValue.trim()) {
-        setSearchParams({ q: nextValue }, { replace: true });
-        } else {
-        setSearchParams({}, { replace: true });
-        }
+        setAnimeRes(
+          animeResult.status === "fulfilled" && Array.isArray(animeResult.value)
+            ? animeResult.value
+            : []
+        );
+
+        setLoading(false);
+      }
+    );
+
+    return () => {
+      active = false;
     };
+  }, [debounceQuery]);
 
-    const combinedResults =
-        activeFilter === "netflix"
-        ? tmdbRes
-        : activeFilter === "crunchyroll"
-        ? animeRes
-        : [...tmdbRes, ...animeRes];
+  const handleInputChange = (e) => {
+    const nextValue = e.target.value;
+    setQuery(nextValue);
+    if (nextValue.trim()) {
+      setSearchParams({ q: nextValue }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
-    return(
-        <div className="search-page">
-            <div className="search-page-header">
-                <div className="search-page-input-wrap">
-                    <SearchIcon size={20} className="search-page-input-icon" />
-                    <input
-                        type="text"
-                        className="search-page-input"
-                        placeholder="Search movies, TV shows, or anime..."
-                        value={query}
-                        onChange={handleInputChange}
-                        autoFocus
-                    />
-                </div>
+  const combinedResults =
+    activeFilter === "netflix"
+      ? tmdbRes
+      : activeFilter === "crunchyroll"
+      ? animeRes
+      : [...tmdbRes, ...animeRes];
 
-                <div className="search-page-filters">
-                    {[
-                        { id: "all", label: `All (${tmdbRes.length + animeRes.length})` },
-                        { id: "netflix", label: `Movies & TV (${tmdbRes.length})` },
-                        { id: "crunchyroll", label: `Anime (${animeRes.length})` },
-                    ].map((tab) => (
-                        <button
-                        key={tab.id}
-                        type="button"
-                        className={`search-page-filter-btn ${
-                            activeFilter === tab.id ? "search-page-filter-btn-active" : ""
-                        }`}
-                        onClick={() => setActiveFilter(tab.id)}
-                        >
-                        {tab.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {!debounceQuery.trim() ? (
-                <div className="search-page-empty">
-                    Type a title above to search across TMDB and AniList simultaneously.
-                </div>
-            ) : loading ? (
-                <div className="search-page-grid">
-                    {Array.from({ length: 10 }).map((_, idx) => (
-                        <div key={idx} className="search-page-skeleton" />
-                    ))}
-                </div>
-            ) : combinedResults.length === 0 ? (
-                <div className="search-page-empty">
-                    No results found for "{debounceQuery}".
-                </div>
-            ) : (
-                <div className="search-page-grid">
-                    {combinedResults.map((item) => (
-                        <MediaCard key={item.id} item={item} onPlay={onPlay} />
-                    ))}
-                </div>
-            )}
+  return (
+    <div className="search-page">
+      <div className="search-page-header">
+        <div className="search-page-input-wrap">
+          <SearchIcon size={20} className="search-page-input-icon" />
+          <input
+            type="text"
+            className="search-page-input"
+            placeholder="Search movies, TV shows, or anime..."
+            value={query}
+            onChange={handleInputChange}
+            autoFocus
+          />
         </div>
-    )
+
+        <div className="search-page-filters">
+          {[
+            { id: "all", label: `All (${tmdbRes.length + animeRes.length})` },
+            { id: "netflix", label: `Movies & TV (${tmdbRes.length})` },
+            { id: "crunchyroll", label: `Anime (${animeRes.length})` },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`search-page-filter-btn ${
+                activeFilter === tab.id ? "search-page-filter-btn-active" : ""
+              }`}
+              onClick={() => setActiveFilter(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {!(debounceQuery || "").trim() ? (
+        <div className="search-page-empty">
+          Type a title above to search across TMDB and AniList simultaneously.
+        </div>
+      ) : loading ? (
+        <div className="search-page-grid">
+          {Array.from({ length: 10 }).map((_, idx) => (
+            <div key={idx} className="search-page-skeleton" />
+          ))}
+        </div>
+      ) : combinedResults.length === 0 ? (
+        <div className="search-page-empty">
+          No results found for "{debounceQuery}".
+        </div>
+      ) : (
+        <div className="search-page-grid">
+          {combinedResults.map((item) => (
+            <MediaCard key={item.id} item={item} onPlay={onPlay} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }

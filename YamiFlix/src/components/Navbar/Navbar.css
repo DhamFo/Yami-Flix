@@ -71,7 +71,7 @@
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.mode-toggle__btn{
+.mode-toggle-btn{
     background-color: transparent;
     border: none;
     color: var(--text-muted);
@@ -81,14 +81,14 @@
     cursor: pointer;
     transition: all 0.2s;
 }
-.mode-toggle__btn.is-Active{
+.mode-toggle-btn.is-Active{
     color: #ffff;
     background: #2b2b3a;
 }
-.mode-toggle__btn-netflix.is-Active{
+.mode-toggle-btn-netflix.is-Active{
     background: var(--netflix-red);
 }
-.mode-toggle__btn-crunchroll.is-Active{
+.mode-toggle-btn-crunchroll.is-Active{
     background: var(--crunchy-orange);
 }
 .navbar-search{

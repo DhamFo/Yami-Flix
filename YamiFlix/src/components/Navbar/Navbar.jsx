@@ -22,17 +22,33 @@ const MODE = [
 
 export default function NavBar(){
     const {platForm, setPlatform, myList} = useWatchList();
-    const {searchQuery, setSearchQuery} = useState("");
-
+    const [searchQuery, setSearchQuery] = useState("");
+    const [scrolled, setScrolled] = useState(false)
     const navigate = useNavigate();
     const location = useLocation();
+
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 20)
+        window.addEventListener("scroll", handleScroll, {passive: true})
+        return () => window.removeEventListener("scroll", handleScroll)
+    }, [])
+
+    useEffect(() => {
+        if(location.pathname === "/search"){
+            const q = new URLSearchParams(location.search).get("q") || ""
+            setSearchQuery(q)
+        }else{
+            setSearchQuery("")
+        }
+    }, [location.pathname, location.search])
+
     function handelSearchChange(e){
         const value = e.target.value;
         setSearchQuery(value);
         if(value.trim()){
             navigate(`/search?q=${encodeURIComponent(value)}`)
         }else if(location.pathname === "/search"){
-            navigate("/")
+            navigate("/search")
         }
     }
     return(
@@ -58,7 +74,7 @@ export default function NavBar(){
                     <div className="navbar-right" >
                         <div className="mode-toggle" role="group" aria-label="Platform Filter">
                             {MODE.map((item) => (
-                                <button id={item.id} type="button" className={`mode-toggle__btn mode-toggle__btn-${item.id} ${
+                                <button id={item.id} type="button" className={`mode-toggle-btn mode-toggle-btn-${item.id} ${
                                     platForm === item.id ? "is-active" : ""
                                 }`}
                                 >{item.label}</button>
@@ -67,7 +83,7 @@ export default function NavBar(){
                     </div>
                     <div className="navbar-search">
                         <Search size={16} className="navbar-search-icon" />
-                        <input type="search" value={searchQuery} onChange={handelSearchChange} aria-label="Search movies and anime" placeholder="Movies, Animes, etc..."/>
+                        <input type="search" className="navbar-search-input"value={searchQuery} onChange={handelSearchChange} aria-label="Search movies and anime" placeholder="Movies, Animes, etc..."/>
                     </div>
                 </div>
             </header>

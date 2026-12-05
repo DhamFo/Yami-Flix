@@ -3,9 +3,9 @@ import {
   getTopAnime,
   getSeasonalAnime,
   getPopularAnimeAllTime,
-} from "../api/aniListClient";
-import HeroBanner from "../components/HeroBanner/HeroBanner";
-import MediaRow from "../components/MediaRow/MedaiRow";
+} from "../../api/aniListClient";
+import HeroBanner from "../../components/HeroBanner/HeroBanner";
+import MediaRow from "../../components/MediaRow/MedaiRow";
 import "./AnimeHub.css";
 
 export default function AnimeHub({ onPlay }) {
