@@ -1,48 +1,72 @@
-import { useEffect, useState } from "react";
-import MediaCard from "../../components/MediaCard/Mediacard";
-import { getPopularAnimeAllTime } from "../../api/aniListClient";
-import "./AnimeHub.css"
+import { useState, useEffect } from "react";
+import {
+  getTopAnime,
+  getSeasonalAnime,
+  getPopularAnimeAllTime,
+} from "../api/aniListClient";
+import HeroBanner from "../components/HeroBanner/HeroBanner";
+import MediaRow from "../components/MediaRow/MedaiRow";
+import "./AnimeHub.css";
 
-export default function AnimeHub({onPlay}){
+export default function AnimeHub({ onPlay }) {
+  const [airingAnime, setAiringAnime] = useState([]);
+  const [trendingAnime, setTrendingAnime] = useState([]);
+  const [topRatedAnime, setTopRatedAnime] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const [items, setItems] = useState([])
-    const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
 
-    const pageTitle = "Popular Anime"
+    Promise.allSettled([
+      getTopAnime(),
+      getSeasonalAnime(),
+      getPopularAnimeAllTime(),
+    ]).then(([airingRes, trendRes, topRes]) => {
+      if (!active) return;
+      if (airingRes.status === "fulfilled" && Array.isArray(airingRes.value)) {
+        setAiringAnime(airingRes.value);
+      }
+      if (trendRes.status === "fulfilled" && Array.isArray(trendRes.value)) {
+        setTrendingAnime(trendRes.value);
+      }
+      if (topRes.status === "fulfilled" && Array.isArray(topRes.value)) {
+        setTopRatedAnime(topRes.value);
+      }
+      setLoading(false);
+    });
 
-    useEffect(() =>{
-        let active = true
-        setLoading(true)
+    return () => {
+      active = false;
+    };
+  }, []);
 
-        const fetcher  = getPopularAnimeAllTime
+  const featured = trendingAnime[0] || airingAnime[0] || null;
 
-        fetcher().then((data) =>{
-            if(active) setItems(Array.isArray(data) ? data : [])
-        }).catch((err) => {
-            if(active) setItems([])
-        }).finally(() =>{
-            if(active) setLoading(false)
-        })
+  return (
+    <div className="anime-hub">
+      <HeroBanner item={featured} onPlay={onPlay} />
 
-        return( () =>{
-                active: false
-            }
-        )
-    },[])
-    return(
-        <div className="anime-hub">
-            <div className="anime-hub-header">
-                <h1 className="anime-hub-title">{pageTitle}</h1>
-                <p className="anime-hub-subtitles">Blockbuster Animes powered by AniList</p>
-            </div>
-
-            <div className="anime-hub-grid">
-                {loading ? Array.from({length: 20}).map((_, idx) => {
-                    <div key={idx} className="anime-hub-skeleton"></div>
-                }) : items.map((item) => (
-                    <MediaCard  key={item.id} item={item} onPlay={onPlay}/>
-                ))}
-            </div>
-        </div>
-    )
+      <div className="anime-hub__rows">
+        <MediaRow
+          title="Top Airing Simulcasts"
+          items={airingAnime}
+          loading={loading}
+          onPlay={onPlay}
+        />
+        <MediaRow
+          title="Trending Anime Right Now"
+          items={trendingAnime}
+          loading={loading}
+          onPlay={onPlay}
+        />
+        <MediaRow
+          title="Highest Rated Anime of All Time"
+          items={topRatedAnime}
+          loading={loading}
+          onPlay={onPlay}
+        />
+      </div>
+    </div>
+  );
 }
