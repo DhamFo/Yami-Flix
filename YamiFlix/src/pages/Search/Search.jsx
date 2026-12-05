@@ -64,19 +64,19 @@ export default function Search({onPlay}){
 
     const combinedResults =
         activeFilter === "netflix"
-        ? tmdbResults
+        ? tmdbRes
         : activeFilter === "crunchyroll"
-        ? animeResults
-        : [...tmdbResults, ...animeResults];
+        ? animeRes
+        : [...tmdbRes, ...animeRes];
 
     return(
         <div className="search-page">
-            <div className="search-page__header">
-                <div className="search-page__input-wrap">
-                    <SearchIcon size={20} className="search-page__input-icon" />
+            <div className="search-page-header">
+                <div className="search-page-input-wrap">
+                    <SearchIcon size={20} className="search-page-input-icon" />
                     <input
                         type="text"
-                        className="search-page__input"
+                        className="search-page-input"
                         placeholder="Search movies, TV shows, or anime..."
                         value={query}
                         onChange={handleInputChange}
@@ -84,17 +84,17 @@ export default function Search({onPlay}){
                     />
                 </div>
 
-                <div className="search-page__filters">
+                <div className="search-page-filters">
                     {[
-                        { id: "all", label: `All (${tmdbResults.length + animeResults.length})` },
-                        { id: "netflix", label: `Movies & TV (${tmdbResults.length})` },
-                        { id: "crunchyroll", label: `Anime (${animeResults.length})` },
+                        { id: "all", label: `All (${tmdbRes.length + animeRes.length})` },
+                        { id: "netflix", label: `Movies & TV (${tmdbRes.length})` },
+                        { id: "crunchyroll", label: `Anime (${animeRes.length})` },
                     ].map((tab) => (
                         <button
                         key={tab.id}
                         type="button"
-                        className={`search-page__filter-btn ${
-                            activeFilter === tab.id ? "search-page__filter-btn--active" : ""
+                        className={`search-page-filter-btn ${
+                            activeFilter === tab.id ? "search-page-filter-btn-active" : ""
                         }`}
                         onClick={() => setActiveFilter(tab.id)}
                         >
@@ -104,22 +104,22 @@ export default function Search({onPlay}){
                 </div>
             </div>
 
-            {!debouncedQuery.trim() ? (
-                <div className="search-page__empty">
+            {!debounceQuery.trim() ? (
+                <div className="search-page-empty">
                     Type a title above to search across TMDB and AniList simultaneously.
                 </div>
             ) : loading ? (
-                <div className="search-page__grid">
+                <div className="search-page-grid">
                     {Array.from({ length: 10 }).map((_, idx) => (
-                        <div key={idx} className="search-page__skeleton" />
+                        <div key={idx} className="search-page-skeleton" />
                     ))}
                 </div>
             ) : combinedResults.length === 0 ? (
-                <div className="search-page__empty">
-                    No results found for "{debouncedQuery}".
+                <div className="search-page-empty">
+                    No results found for "{debounceQuery}".
                 </div>
             ) : (
-                <div className="search-page__grid">
+                <div className="search-page-grid">
                     {combinedResults.map((item) => (
                         <MediaCard key={item.id} item={item} onPlay={onPlay} />
                     ))}
