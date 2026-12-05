@@ -47,7 +47,7 @@ export default function AnimeHub({ onPlay }) {
     <div className="anime-hub">
       <HeroBanner item={featured} onPlay={onPlay} />
 
-      <div className="anime-hub__rows">
+      <div className="anime-hub-rows">
         <MediaRow
           title="Top Airing Simulcasts"
           items={airingAnime}
