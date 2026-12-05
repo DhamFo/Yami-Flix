@@ -26,8 +26,8 @@ function AppContext(){
       <main className='app-main'>
         <Routes>
           <Route path='/' element={<Home onPlay={handlePlayTrailer}/>} />
-          <Route path='/movies' element={<MoviesHub type="movie" onPlay={handlePlayTrailer}/>} />
-          <Route path='/tvshows' element={<MoviesHub type="tv" onPlay={handlePlayTrailer}/>} />
+          <Route path='/movies' element={<MoviesHub mode="movie" onPlay={handlePlayTrailer}/>} />
+          <Route path='/tvshows' element={<MoviesHub mode="tv" onPlay={handlePlayTrailer}/>} />
           <Route path='/anime' element={<AnimeHub onPlay={handlePlayTrailer}/>} />
           <Route path='/my-list' element={<MyList onPlay={handlePlayTrailer}/>} />
         </Routes>
