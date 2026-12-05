@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { Play, Plus, Check, ArrowLeft, Star, Calendar } from "lucide-react";
-import { getTmdbDetails } from "../api/tmdbClient";
-import { getAnimeById } from "../api/aniListClient";
-import { useWatchlist } from "../context/WatchlistContext";
+import { getTmdbDetails } from "../../api/tmdbClient";
+import { getAnimeById } from "../../api/aniListClient";
+import { useWatchList } from "../../context/WatchList";
 import "./Details.css";
 
 export default function Details({ onPlay }) {
-  const { mediaType, id } = useParams();
+  const {source, mediaType, id } = useParams();
   const navigate = useNavigate();
-  const { isInMyList, toggleMyList } = useWatchlist();
+  const { isInMyList, toggleMyList } = useWatchList();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,7 +20,7 @@ export default function Details({ onPlay }) {
     setError("");
 
     const fetchDetails =
-      mediaType === "anime"
+      mediaType === "anime" || source === "crunchyroll"
         ? getAnimeById(id)
         : getTmdbDetails(mediaType, id);
 

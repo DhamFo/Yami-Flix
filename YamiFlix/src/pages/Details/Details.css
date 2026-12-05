@@ -1,0 +1,242 @@
+.details-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 6rem 4% 4rem;
+  background-color: #0b0b0f;
+  color: #f3f4f6;
+}
+
+.details-page-loading,
+.details-page-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.details-page-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: detailsSpin 0.8s linear infinite;
+}
+
+@keyframes detailsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.details-page-backdrop {
+  position: absolute;
+  inset: 0;
+  height: 70vh;
+  background-size: cover;
+  background-position: center top;
+  z-index: 0;
+}
+
+.details-page-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      to top,
+      #0b0b0f 10%,
+      rgba(11, 11, 15, 0.75) 60%,
+      rgba(11, 11, 15, 0.55) 100%
+    ),
+    linear-gradient(to right, rgba(11, 11, 15, 0.92) 25%, transparent 100%);
+}
+
+.details-page-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.details-page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  margin-bottom: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(20, 20, 28, 0.75);
+  color: #f3f4f6;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.details-page-back-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.details-page-content {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.details-page-poster {
+  width: 280px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+  background-color: #14141c;
+}
+
+.details-page-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.details-page-badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.details-page-badge-netflix {
+  background: rgba(229, 9, 20, 0.2);
+  color: #ff4d57;
+  border: 1px solid rgba(229, 9, 20, 0.45);
+}
+
+.details-page-badge-crunchyroll {
+  background: rgba(244, 117, 33, 0.2);
+  color: #ff944d;
+  border: 1px solid rgba(244, 117, 33, 0.45);
+}
+
+.details-page-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.details-page-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  color: #d1d5db;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.details-page-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.details-page-meta-type {
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+
+.details-page-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.details-page-genre-pill {
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  color: #e5e7eb;
+}
+
+.details-page-synopsis {
+  max-width: 68ch;
+  line-height: 1.65;
+  color: #d1d5db;
+  font-size: 1rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.details-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.details-page-play-btn,
+.details-page-list-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.details-page-play-btn {
+  background: #e50914;
+  color: #ffffff;
+}
+
+.details-page-play-btn-crunchyroll {
+  background: #f47521;
+  color: #0b0b0f;
+}
+
+.details-page-list-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.details-page-play-btn:hover,
+.details-page-list-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+@media (max-width: 768px) {
+  .details-page-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .details-page-poster {
+    width: 210px;
+  }
+
+  .details-page-badge {
+    align-self: center;
+  }
+
+  .details-page-meta,
+  .details-page-genres,
+  .details-page-actions {
+    justify-content: center;
+  }
+}

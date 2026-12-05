@@ -7,6 +7,8 @@ import Footer from './components/Footer/Footer'
 import Videomodal from './components/VideoModel/VideoModal'
 import MoviesHub from './pages/MovieHub/MoviesHub'
 import AnimeHub from './pages/AnimeHub/AnimeHub'
+import Details from './pages/Details/Details'
+
 import './App.css'
 import MyList from './pages/MyList/MyList'
 
@@ -30,6 +32,8 @@ function AppContext(){
           <Route path='/tvshows' element={<MoviesHub mode="tv" onPlay={handlePlayTrailer}/>} />
           <Route path='/anime' element={<AnimeHub onPlay={handlePlayTrailer}/>} />
           <Route path='/my-list' element={<MyList onPlay={handlePlayTrailer}/>} />
+          <Route path="/details/:source/:mediaType/:id" element={<Details onPlay={handlePlayTrailer} />}/>
+          <Route path="/details/:mediaType/:id" element={<Details onPlay={handlePlayTrailer} />} />
         </Routes>
       </main>
       <Videomodal item={activeTrailer} onClose={() => setActiveTrailer(null)}/>
