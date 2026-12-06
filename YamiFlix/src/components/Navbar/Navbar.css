@@ -1,110 +1,266 @@
-.navbar{
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: rgba(11, 11, 15, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    transition: background-color 0.25s ease;
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 11, 15, 0.94) 0%,
+    rgba(11, 11, 15, 0.6) 70%,
+    transparent 100%
+  );
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
-.navbar-container{
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0.85rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+
+.navbar-scrolled {
+  background-color: rgba(11, 11, 15, 0.97);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
 }
-.navbar-left,
-.navbar-links,
-.navbar-right{
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
+
+.navbar-bar {
+  height: 64px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
-.navbar-links{
-    margin-left: 30px;
-    
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-width: 0;
 }
-.navbar-logo{
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: 0.04rem;
-    text-decoration: none;
+
+.navbar-brand {
+  text-decoration: none;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
-.yami-logo{
-    color: var(--crunchy-orange);
+
+.navbar-brand-yami {
+  color: #f47521;
 }
-.flix-logo{
-    color:var(--netflix-red);
+
+.navbar-brand-flix {
+  color: #e50914;
 }
-.navbar-link{
-    color: var(--text-muted);
-    text-decoration: none;
-    margin-left: 10px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: color 0.2s;
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
 }
+
+.navbar-link {
+  color: #b3b3c0;
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
 .navbar-link:hover,
-.navbar-link-active{
-    color: var(--text-main);
+.navbar-link-active {
+  color: #ffffff;
 }
 
-.navbar-badge{
-    background:var(--netflix-red) ;
-    color: white;
-    font-size: 0.7rem;
-    padding: 0.1rem, 0.45rem;
-    border-radius: 999px;
-    font-weight: 700;
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
 }
 
-.mode-toggle{
+.navbar-switcher,
+.navbar-drawer-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.navbar-switch-btn {
+  padding: 0.36rem 0.85rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #b3b3c0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.navbar-switch-btn:hover {
+  color: #ffffff;
+}
+
+.navbar-switch-btn-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.navbar-switch-btn-netflix {
+  background: #e50914;
+  color: #ffffff;
+}
+
+.navbar-switch-btn-crunchyroll {
+  background: #f47521;
+  color: #0b0b0f;
+}
+
+.navbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-search-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.navbar-search-input {
+  width: 210px;
+  padding: 0.48rem 0.85rem 0.48rem 2.2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 20, 28, 0.85);
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: width 0.25s ease, border-color 0.2s ease;
+}
+
+.navbar-search-input:focus {
+  width: 250px;
+  border-color: #e50914;
+}
+
+.navbar-icon-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(20, 20, 28, 0.85);
+  color: #f3f4f6;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.navbar-drawer {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .navbar-nav,
+  .navbar-switcher-desktop,
+  .navbar-search {
+    display: none;
+  }
+
+  .navbar-mobile-search-btn,
+  .navbar-menu-btn {
+    display: inline-flex;
+  }
+
+  .navbar-drawer {
     display: flex;
-    background: #161620;
-    padding: 0.25rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.mode-toggle-btn{
-    background-color: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-.mode-toggle-btn.is-Active{
-    color: #ffff;
-    background: #2b2b3a;
-}
-.mode-toggle-btn-netflix.is-Active{
-    background: var(--netflix-red);
-}
-.mode-toggle-btn-crunchroll.is-Active{
-    background: var(--crunchy-orange);
-}
-.navbar-search{
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem 4% 1.35rem;
+    background: rgba(11, 11, 15, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  }
+
+  .navbar-drawer-links {
     display: flex;
-    padding: 0.35rem 0.75rem;
-    gap: 0.45rem;
-    align-items: center;
-    background: #161620;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 6px;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .navbar-drawer-link {
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #d1d5db;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .navbar-drawer-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+
+  .navbar-drawer-link-active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .navbar-drawer-switcher {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
-.navbar-search input{
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text-main);
-    font-size: 0.88rem;
-    width: 200px;
+
+@media (max-width: 400px) {
+  .navbar-bar {
+    height: 58px;
+    padding: 0 3.5%;
+    gap: 0.5rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.35rem;
+  }
+
+  .navbar-right {
+    gap: 0.5rem;
+  }
+
+  .navbar-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-switch-btn {
+    padding: 0.32rem 0.7rem;
+    font-size: 0.78rem;
+  }
 }

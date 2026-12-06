@@ -1,101 +1,183 @@
-import { useState, useEffect } from "react"
-import { Link, useNavigate, NavLink, useLocation } from "react-router"
-import { Search } from "lucide-react"
-import './Navbar.css'
-import { useWatchList } from "../../context/WatchList"
+import { useState, useEffect } from "react";
+import { NavLink, Link, useNavigate, useLocation } from "react-router";
+import { Search, Menu, X } from "lucide-react";
+import { useWatchList } from "../../context/WatchList";
+import "./Navbar.css";
 
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/movies", label: "Movies" },
+  { to: "/tv", label: "TV Shows" },
+  { to: "/anime", label: "Anime" },
+  { to: "/my-list", label: "My List" },
+];
 
-const NAV_ITEMS = [
-    {label : "Home", path : "/"},
-    {label : "Movies", path : "/movies"},
-    {label : "Tv shows" , path :"/tvshows"},
-    {label : "Anime", path : "/anime"},
-    { label: "My List", path: "/my-list" }
-]
+const PLATFORM_MODES = [
+  { id: "all", label: "All" },
+  { id: "netflix", label: "Netflix" },
+  { id: "crunchyroll", label: "Crunchyroll" },
+];
 
-const MODE = [
-    {id : "all", label : "All"},
-    {id : "netflix", label : "Netflix"},
-    {id : "crunchyroll", label : "crunchyroll"},
-]
+export default function Navbar() {
+  const { platformMode, setPlatformMode } = useWatchList();
+  const [searchText, setSearchText] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-export default function NavBar(){
-    const {platForm, setPlatform, myList} = useWatchList();
-    const [searchQuery, setSearchQuery] = useState("");
-    const [scrolled, setScrolled] = useState(false)
-    const navigate = useNavigate();
-    const location = useLocation();
-
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20)
-        window.addEventListener("scroll", handleScroll, {passive: true})
-        return () => window.removeEventListener("scroll", handleScroll)
-    }, [])
-
-    useEffect(() => {
-        if(location.pathname === "/search"){
-            const q = new URLSearchParams(location.search).get("q") || ""
-            setSearchQuery(q)
-        }else{
-            setSearchQuery("")
-        }
-    }, [location.pathname, location.search])
-
-    function handelSearchChange(e){
-        const value = e.target.value;
-        setSearchQuery(value);
-        if(value.trim()){
-            navigate(`/search?q=${encodeURIComponent(value)}`)
-        }else if(location.pathname === "/search"){
-            navigate("/search")
-        }
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    if (location.pathname === "/search") {
+      const q = new URLSearchParams(location.search).get("q") || "";
+      setSearchText(q);
+    } else {
+      setSearchText("");
     }
-    return(
-        <>
-            <header className="navbar">
-                <div className="navbar-container">
-                    <div className="navbar-left">
-                        <Link to="/" className="navbar-logo" aria-label="YamiFlix Home">
-                            <span className="yami-logo">YAMI</span>
-                            <span className="flix-logo">FLIX</span>
-                        </Link>
-                        <nav className="navbar-links" aria-label="Primary Navigation">
-                            {NAV_ITEMS.map((item) =>(
-                                <NavLink key={item.path} to={item.path} className={({isActive}) => `navbar-link ${isActive ? "navbar-link-active" : ""}`}>
-                                    {item.label}
-                                    {item.path == './my-list' && myList.length > 0 && (
-                                        <span className="navbar-badge">{myList.length}</span>
-                                    )}
-                                </NavLink>
-                            ))}
-                        </nav>
-                    </div>
-                    <div className="navbar-right" >
-                        <div className="mode-toggle" role="group" aria-label="Platform Filter">
-                            {MODE.map((item) => (
-                                <button id={item.id} type="button" className={`mode-toggle-btn mode-toggle-btn-${item.id} ${
-                                    platForm === item.id ? "is-active" : ""
-                                }`}
-                                >{item.label}</button>
-                            ))}
-                        </div>
-                    </div>
-                    {location.pathname !== "/search" && (
-                    <div className="navbar-search">
-                        <Search size={16} className="navbar-search-icon" />
-                        <input
-                        type="text"
-                        className="navbar-search-input"
-                        placeholder="Movies, Animes, etc..."
-                        value={searchQuery}
-                        onChange={handelSearchChange}
-                        aria-label="Search titles"
-                        />
-                    </div>
-)}
-                </div>
-            </header>
-        </>
-    )
+  }, [location.pathname, location.search]);
+
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+    setSearchText(value);
+    if (value.trim()) {
+      navigate(`/search?q=${encodeURIComponent(value)}`);
+    } else if (location.pathname === "/search") {
+      navigate("/search");
+    }
+  };
+
+  return (
+    <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
+      <div className="navbar-bar">
+        <div className="navbar-left">
+          <Link to="/" className="navbar-brand">
+            <span className="navbar-brand-yami">YAMI</span>
+            <span className="navbar-brand-flix">FLIX</span>
+          </Link>
+
+          <nav className="navbar-nav" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                className={({ isActive }) =>
+                  isActive
+                    ? "navbar-link navbar-link-active"
+                    : "navbar-link"
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        <div className="navbar-right">
+          <div
+            className="navbar-switcher navbar-switcher-desktop"
+            role="group"
+            aria-label="Platform Filter"
+          >
+            {PLATFORM_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                className={`navbar-switch-btn ${
+                  platformMode === mode.id
+                    ? `navbar-switch-btn-active navbar-switch-btn-${mode.id}`
+                    : ""
+                }`}
+                onClick={() => setPlatformMode(mode.id)}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+
+          {location.pathname !== "/search" && (
+            <>
+              <div className="navbar-search">
+                <Search size={16} className="navbar-search-icon" />
+                <input
+                  type="text"
+                  className="navbar-search-input"
+                  placeholder="Movies, Animes, etc..."
+                  value={searchText}
+                  onChange={handleSearchChange}
+                  aria-label="Search titles"
+                />
+              </div>
+
+              <button
+                type="button"
+                className="navbar-icon-btn navbar-mobile-search-btn"
+                aria-label="Open search"
+                onClick={() => navigate("/search")}
+              >
+                <Search size={20} />
+              </button>
+            </>
+          )}
+
+          <button
+            type="button"
+            className="navbar-icon-btn navbar-menu-btn"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <div className="navbar-drawer">
+          <nav className="navbar-drawer-links" aria-label="Mobile Primary">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                className={({ isActive }) =>
+                  isActive
+                    ? "navbar-drawer-link navbar-drawer-link-active"
+                    : "navbar-drawer-link"
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="navbar-drawer-switcher" role="group" aria-label="Mobile Platform Filter">
+            {PLATFORM_MODES.map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                className={`navbar-switch-btn ${
+                  platformMode === mode.id
+                    ? `navbar-switch-btn-active navbar-switch-btn-${mode.id}`
+                    : ""
+                }`}
+                onClick={() => {
+                  setPlatformMode(mode.id);
+                  setMobileMenuOpen(false);
+                }}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
 }
