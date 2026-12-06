@@ -10,7 +10,7 @@ export default function HeroBanner({item, onPlay}){
         return <section className="hero-banner hero-banner-skeleton" />
     }
 
-    const saved = isInMyList(item)
+    const saved = isInMyList(item.id)
     const detailsPath = `/details/${item.source}/${item.mediaType}/${item.rawId}`
 
     return(

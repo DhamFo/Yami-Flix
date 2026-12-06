@@ -34,7 +34,7 @@ export default function Videomodal ({ item , onClose }){
 
         resolveTrailer()
         return () => {
-            isMounted: false
+            isMounted = false
         }
     }, [item])
     if(!item)   return null
@@ -44,7 +44,7 @@ export default function Videomodal ({ item , onClose }){
             <div className="video-modal-box" onClick={(e) => e.stopPropagation()}>
                 <div className="video-model-header">
                     <h3>{item.title} - Trailer</h3>
-                    <button type="buttom" className="video-modal-close" aria-label="Close Trailer">
+                    <button type="button" className="video-modal-close" onClick={onClose} aria-label="Close Trailer">
                         <X size={23}/>
                     </button>
                 </div>
